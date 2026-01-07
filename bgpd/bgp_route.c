@@ -4886,9 +4886,8 @@ bool bgp_update_martian_nexthop(struct bgp *bgp, afi_t afi, safi_t safi,
 	 * E.g.: IPv6 prefix can be with nexthop: 0.0.0.0, and mp_nexthop: fc00::1.
 	 */
 	if (CHECK_FLAG(attr->flag, ATTR_FLAG_BIT(BGP_ATTR_NEXT_HOP)))
-		nh_invalid = (attr->nexthop.s_addr == INADDR_ANY ||
-			      !ipv4_unicast_valid(&attr->nexthop) ||
-			      bgp_nexthop_self(bgp, afi, type, stype, attr, dest));
+		nh_invalid = (!ipv4_unicast_valid(&attr->nexthop) ||
+ 			      bgp_nexthop_self(bgp, afi, type, stype, attr, dest));
 
 	/* If MP_NEXTHOP is present, validate it. */
 	/* Note: For IPv6 nexthops, we only validate the global (1st) nexthop;
